@@ -29,7 +29,14 @@ class TweetController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // dd($request);
+        $request->validate([
+            'tweet' => 'required|max:255',
+        ]);
+
+        $request->user()->tweets()->create($request->only('tweet'));
+
+        return redirect()->route('tweets.index');
     }
 
     /**
@@ -37,7 +44,7 @@ class TweetController extends Controller
      */
     public function show(Tweet $tweet)
     {
-        //
+        return view('tweets.show', compact('tweet'));
     }
 
     /**
@@ -45,7 +52,7 @@ class TweetController extends Controller
      */
     public function edit(Tweet $tweet)
     {
-        //
+        return view('tweets.edit', compact('tweet'));
     }
 
     /**
@@ -53,7 +60,14 @@ class TweetController extends Controller
      */
     public function update(Request $request, Tweet $tweet)
     {
-        //
+        // dd($request->all(), $tweet);
+        $request->validate([
+            'tweet' => 'required|max:255',
+        ]);
+
+        $tweet->update($request->only('tweet'));
+
+        return redirect()->route('tweets.show', $tweet);
     }
 
     /**
